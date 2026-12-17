@@ -1,0 +1,51 @@
+{
+  "catalogued": 321,
+  "complete_metadata_runs": 321,
+  "catalog_run_status": {
+    "success": 301,
+    "failure": 16,
+    "cancelled": 4
+  },
+  "not_fully_retrieved": [],
+  "job_records": 4908,
+  "job_attempts": 321,
+  "timed_attempts": 321,
+  "timed_jobs": 4904,
+  "no_runner_or_timing": 4,
+  "skipped": {
+    "('skipped', False)": 4
+  },
+  "labels": {
+    "ubuntu-24.04": 22747407,
+    "ubuntu-latest": 34326989
+  },
+  "run_attempt_span_seconds": 3157325,
+  "active_pipeline_seconds": 3057331,
+  "job_seconds": 57074396,
+  "allocated_vcpu_seconds": 228297584,
+  "unknown_label_seconds": 0,
+  "groups": {
+    "0": {
+      "jobs": 254,
+      "seconds": 3883517,
+      "runs": 10
+    },
+    "1": {
+      "jobs": 2278,
+      "seconds": 41391467,
+      "runs": 126
+    },
+    "2": {
+      "jobs": 1409,
+      "seconds": 439246,
+      "runs": 134
+    },
+    "3": {
+      "jobs": 963,
+      "seconds": 11360166,
+      "runs": 51
+    }
+  },
+  "first_start": "2026-09-07 23:33:38+00:00",
+  "last_end": "2026-12-17 21:17:38+00:00"
+}

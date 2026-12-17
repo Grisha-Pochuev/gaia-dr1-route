@@ -1,0 +1,38 @@
+{
+  "A": {
+    "file": "gaia2079471.288843497.A.tour.txt",
+    "bytes": 15524664,
+    "sha256": "384c95608131afb3c6b1fb6d264a285f87ef3339d684aedbd5226122fa8bbe20",
+    "edge_sha256": "cdaf8cacf5b170d19739e1b2b1544e59c403ddb0d26b2bade7f693062112a7cf",
+    "changed_edges": {
+      "B": 176,
+      "C": 174,
+      "Waterloo": 2539,
+      "m26": 338
+    }
+  },
+  "B": {
+    "file": "gaia2079471.288843497.B.tour.txt",
+    "bytes": 15524664,
+    "sha256": "dc6a445ff1e22be6e218d15d90cbfa7decdbc48d3ef210400936ec6f22ea697e",
+    "edge_sha256": "78b15fbc50736f382c92cdb6444d5fe1effca4d14ff4e6da46ceb1037f0908d7",
+    "changed_edges": {
+      "A": 176,
+      "C": 342,
+      "Waterloo": 2363,
+      "m26": 162
+    }
+  },
+  "C": {
+    "file": "gaia2079471.288843497.C.tour.txt",
+    "bytes": 15524664,
+    "sha256": "f4376e6b98c438478788293d51add2ee5fcb06cc0bb58455422f6a3084a460ca",
+    "edge_sha256": "3272c7f13726ed154ad46502b0bae4cdbf1b9a809c20531b9caca256a0a0c08a",
+    "changed_edges": {
+      "A": 174,
+      "B": 342,
+      "Waterloo": 2686,
+      "m26": 504
+    }
+  }
+}
