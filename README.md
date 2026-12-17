@@ -4,7 +4,12 @@ Three verified closed tours, each **28,884,349.7 parsecs** long under the Waterl
 
 ## Compare the three tours in 3D
 
-[**Download the interactive 3D model**](gaia-route-3d.html) from GitHub (use **Download raw file** on the file page), then open the HTML file in a browser. It runs locally, without network access. Rotate the model to view the same fixed star coordinates from different angles and switch among tours A, B and C. Removed Waterloo connections and added connections are separate layers. The viewer opens on six stars where three changed connections save 3.3 pc; select the overview to see all changed connections. Gray connections give local context. The model focuses on changed connections; the complete 2,079,471-vertex routes are in the TXT files below.
+[**Download the interactive 3D model**](gaia-route-3d.html) (use **Download raw file** on GitHub), then open it in a browser. It runs offline in one file.
+
+- **New Route A / B / C** switches between the three shorter tours without moving the camera.
+- **Compare Links**, **Before** and **After** show changed links only. The viewer starts at a readable six-star example. Use **Group 2** to return to it; there, three replacements save 3.3 pc locally.
+- **All Stars** displays the full 2,079,471-entry catalogue. On the full-field view, short changed links can overlap; zoom in to inspect them.
+- **Public Route (Waterloo)** shows the full published reference cycle, including all 2,079,471 connections with WebGL. The full A/B/C tours are supplied as TXT below; their 3D views focus on the changes rather than drawing each full route.
 
 | Verified route | Waterloo connections replaced | Stars incident to a changed connection | Removed → added length |
 |---|---:|---:|---:|
