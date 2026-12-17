@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Offline 3D geometry comparing the Waterloo Gaia DR1 tour to three shorter tours.">
+<title>Gaia DR1 · Route geometry atlas</title>
+<style>
+:root{color-scheme:dark;--bg:#08101c;--card:#0e1a29;--ink:#e9f1fa;--muted:#9eafc4;--stroke:#2b4058;--amber:#ffae68;--mint:#55ead1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top right,#18334a 0%,transparent 46%),var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}main{width:min(1440px,100%);margin:auto;padding:clamp(14px,3vw,36px)}p,h1,h2{margin:0}p{color:var(--muted)}h1{font-size:clamp(29px,4.5vw,53px);line-height:1.12;letter-spacing:-.045em}h2{font-size:19px;line-height:1.25}.label{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:750;color:var(--mint);margin-bottom:8px}.intro{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:18px;margin:0 0 22px}.subtitle{margin-top:8px}.hero{border-left:2px solid var(--mint);padding:2px 0 2px 13px}.hero strong{font-size:25px}.hero p{font-size:12px}button,select{font:inherit;color:var(--ink);border:1px solid var(--stroke);background:#152439;border-radius:8px;padding:7px 11px;cursor:pointer}button:hover,select:hover{background:#20364d}button[aria-pressed=true]{border-color:var(--mint);color:var(--mint);background:#12302f}button:focus-visible,select:focus-visible,canvas:focus-visible{outline:2px solid #e9f1fa;outline-offset:2px}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,292px);gap:14px}.view,.aside{background:var(--card);border:1px solid var(--stroke);border-radius:15px;overflow:hidden}.bar{padding:11px 12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}.bar+.bar{border-top:1px solid var(--stroke)}.bar label{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}.bar select{max-width:min(100%,285px)}.seg{display:flex;gap:4px;align-items:center}.seg button{min-width:38px}.viewport{position:relative;border-block:1px solid var(--stroke);background:#081421}.viewport canvas{width:100%;height:clamp(390px,61vh,710px);display:block;touch-action:none;cursor:grab;outline-offset:-3px}.viewport canvas:active{cursor:grabbing}.topnote,.bottomnote{position:absolute;pointer-events:none;color:#bdcbdd;font-size:12px;border:1px solid #344c64;background:#081421e9;border-radius:6px;padding:4px 8px}.topnote{top:12px;left:12px}.bottomnote{bottom:12px;left:12px;max-width:calc(100% - 24px)}.legend{border-top:none!important;color:var(--muted);font-size:12px}.legend span{display:inline-flex;align-items:center;gap:6px}.swatch{width:21px;display:inline-block;border-top:2px solid var(--mint)}.swatch.old{border-top:2px dashed var(--amber)}.swatch.context{border-top:2px solid #61758e}.dot{width:6px;height:6px;border-radius:9px;background:#e0e9ff}.aside{padding:16px}.aside p{font-size:13px}.aside dl{display:grid;grid-template-columns:1fr auto;gap:8px 10px;margin:13px 0 16px;font-size:13px}.aside dl dt{color:var(--muted)}.aside dl dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}.short{color:var(--mint)}.heavy{color:var(--amber)}.aside hr{border:none;border-top:1px solid var(--stroke);margin:15px 0}.quick{display:grid;gap:6px;margin-top:10px}.quick button{text-align:left;font-size:12px}.explain{font-size:13px;margin-top:14px}.explain p+p{margin-top:8px}a{color:#80d8fc}summary{margin-top:10px;color:#d5e2ef;cursor:pointer}.id{white-space:nowrap;font-family:ui-monospace,monospace}.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:5px;z-index:2}@media(max-width:840px){.grid{grid-template-columns:1fr}.viewport canvas{height:480px}}@media(max-width:540px){.bar{gap:7px;padding:8px}.bar label{flex-wrap:wrap}.viewport canvas{height:380px}.aside{padding:12px}.topnote{top:7px;left:7px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#scope">Skip to model controls</a>
+<main>
+  <header class="intro"><div><div class="label">Spatial atlas · benchmark data</div><h1>Gaia DR1: where the tour changed</h1><p class="subtitle">2,079,471 fixed vertices · Waterloo reference against three equal-length alternatives</p></div><div class="hero"><strong>2.7 pc shorter</strong><p>Each of A, B and C · rounded benchmark costs</p></div></header>
+  <div class="grid">
+    <section class="view" aria-label="Three-dimensional route model">
+      <div class="bar">
+        <div class="seg" role="group" aria-label="Alternative route"><button type="button" data-route="A" aria-pressed="true">A</button><button type="button" data-route="B" aria-pressed="false">B</button><button type="button" data-route="C" aria-pressed="false">C</button></div>
+        <label for="scope">Region <select id="scope"></select></label>
+      </div>
+      <div class="bar">
+        <div class="seg" role="group" aria-label="Geometry layer"><button type="button" data-mode="both" aria-pressed="true">Compare</button><button type="button" data-mode="before" aria-pressed="false">Before</button><button type="button" data-mode="after" aria-pressed="false">After</button></div>
+        <button id="zoomout" type="button" aria-label="Zoom out">−</button><button id="zoomin" type="button" aria-label="Zoom in">+</button><button id="reset" type="button">Reset view</button><label><input type="checkbox" id="context" checked> Shared context</label>
+      </div>
+      <div class="viewport">
+        <canvas id="model" tabindex="0" aria-label="Rotatable 3D geometry. Drag to orbit, use scroll wheel to zoom, arrow keys to rotate, plus or minus to zoom, and zero to reset."></canvas>
+        <div class="topnote" id="scale"></div><div class="bottomnote" id="inspect">Drag to orbit · scroll to zoom · point at a vertex for its coordinates</div>
+      </div>
+      <div class="bar legend"><span><i class="swatch old"></i> Waterloo-only edge (removed)</span><span><i class="swatch"></i> New edge (added)</span><span><i class="swatch context"></i> Shared edges (sample / near changes)</span><span><i class="dot"></i> Touched vertex (same position)</span></div>
+    </section>
+    <aside class="aside">
+      <div class="label">Exact score accounting</div><h2 id="headline">Route A</h2><p id="explain-where"></p>
+      <dl aria-live="polite" id="stat"></dl>
+      <hr><h2>Explore the savings</h2><p>The selected groups are connected in the graph of changed edges. They are not necessarily separate moves or valid tours on their own.</p><div id="quick" class="quick"></div>
+      <hr><h2>Read the geometry</h2><p>Orange is before, mint is after. The same stars remain in place; only their connections change. Rotating the view does not change length.</p>
+    </aside>
+  </div>
+  <section class="explain">
+    <p><b>What is plotted?</b> Every removed and added edge for the selected route or component, at the original 3D positions. The gray edges are sampled shared context in the overview and shared edges near the focused component in the detail view; the unchanged remainder is not shown.</p>
+    <p><b>What is measured?</b> Each edge is scored in original 3D, rounded to 0.1 pc under Waterloo’s rule, then summed. A negative “after − before” is a saving. Component deltas add to the whole-tour difference, including any increases that offset savings. The viewport is orthographic; line lengths on screen are not the score.</p>
+    <details><summary>Sources and keyboard controls</summary><p><a href="https://www.math.uwaterloo.ca/tsp/star/gaia1_data.html">University of Waterloo benchmark coordinates / distance metric</a> · <a href="https://www.math.uwaterloo.ca/tsp/star/gaia1_challenge.html">Waterloo published tour and score</a>. The viewer works without a network connection; links open the sources when online. Use arrow keys over the viewport to orbit, +/− to zoom and 0 to reset. Shift-drag pans.</p></details>
+  </section>
+</main>
+<script id="model-data" type="application/json">__GAIA_MODEL_DATA__</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("model-data").textContent);
+const $=(s)=>document.querySelector(s), cs=$("#model"), ctx=cs.getContext("2d"), scope=$("#scope");
+const stats=$("#stat"), headline=$("#headline"), expl=$("#explain-where"), quick=$("#quick"), info=$("#inspect"), scaleText=$("#scale");
+const COLORS={old:"#ffae68",neo:"#55ead1",context:"#708ca9",vert:"#ccdbef"};
+const baseInfo="Drag to orbit · scroll to zoom · point at a vertex for its coordinates";
+const signed=(w)=>w===0?"0.0 pc":(w<0?"−":"+")+(Math.abs(w)/10).toLocaleString("en",{minimumFractionDigits:1,maximumFractionDigits:1})+" pc";
+const pc=(t)=> (t/10).toLocaleString("en",{minimumFractionDigits:1,maximumFractionDigits:1})+" pc";
+const number=(n)=>n.toLocaleString("en");
+let name="A", mode="both", region=2, conf=null, yaw=-.48, pitch=.34, zoom=1, panX=0, panY=0, drag=null, raf=null, rendered=[];
+function rows(entries){stats.replaceChildren();for(const [key,val,cls] of entries){const dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=key;dd.textContent=val;if(cls)dd.className=cls;stats.append(dt,dd)}}
+function cost(edges){return edges.reduce((s,e)=>s+e[2],0)}
+function updateScope(){
+ const rt=data.routes[name]; scope.replaceChildren(new Option("All changes",0));
+ for(const c of rt.components)scope.add(new Option("Group "+c.i+" · "+signed(c.w)+" · "+c.n+" links",c.i));
+ scope.value=region;
+ quick.replaceChildren();
+ const picks=rt.components.filter(c=>c.w<0).slice(0,3);
+ for(const c of picks){const b=document.createElement("button");b.type="button";b.textContent="Group "+c.i+" · "+signed(c.w)+" · "+number(c.n)+" replacements";b.addEventListener("click",()=>{region=c.i;scope.value=region;configure()});quick.append(b)}
+}
+function configure(){
+ const rt=data.routes[name], sets=region?[rt.components[region-1]]:rt.components;
+ const r=sets.flatMap(c=>c.r), a=sets.flatMap(c=>c.a), ids=Array.from(new Set(sets.flatMap(c=>c.p))), idSet=new Set(ids);
+ let edges;
+ if(region){
+   const near=new Set(ids);
+   for(const [u,v] of data.local) if(idSet.has(u)||idSet.has(v)){near.add(u);near.add(v)}
+   edges=data.local.filter(([u,v])=>near.has(u)||near.has(v));
+ }else edges=data.sample;
+ const bounds=[[Infinity,Infinity,Infinity],[-Infinity,-Infinity,-Infinity]];
+ for(const idx of ids)for(let d=0;d<3;d++){const v=data.points[idx][d+1];if(v<bounds[0][d])bounds[0][d]=v;if(v>bounds[1][d])bounds[1][d]=v}
+ const centre=bounds[0].map((v,i)=>(v+bounds[1][i])/2);
+ const extent=Math.max(1,...bounds[0].map((v,i)=>bounds[1][i]-v));
+ const old=cost(r), neo=cost(a), diff=neo-old;
+ conf={edges,r,a,ids,centre,extent,scene:Array.from(new Set([...ids,...edges.flat()]))};
+ headline.textContent="Route "+name+(region?" · Group "+region:" · all changes");
+ expl.textContent=region?"One connected component of the edge differences.":"All replacements compared with the same Waterloo reference.";
+ rows([
+   ["Removed links",number(r.length)],["Added links",number(a.length)],["Touched vertices",number(ids.length)],
+   ["Removed links total",pc(old)],["Added links total",pc(neo)],["After − before",signed(diff),diff<0?"short":diff>0?"heavy":null],
+   ...(region?[]:[["Groups that save",signed(rt.gains),"short"],["Groups that add",signed(rt.losses),"heavy"],["Waterloo complete tour",pc(data.base)],["New complete tour",pc(data.base+diff)],["Unchanged links",number(data.v-r.length)]])
+ ]);
+ reset();
+}
+function reset(){yaw=region?-.60:-.48;pitch=region?.45:.34;zoom=1;panX=0;panY=0;info.textContent=baseInfo;queue()}
+function tighten(s){return Math.max(.1,Math.min(240,s))}
+function zl(f){zoom=tighten(zoom*f);queue()}
+function queue(){if(raf===null)raf=requestAnimationFrame(draw)}
+function lineBatch(edges, positions, color, alpha, width, dashed){
+ ctx.beginPath();ctx.setLineDash(dashed?[6,3]:[]);ctx.strokeStyle=color;ctx.globalAlpha=alpha;ctx.lineWidth=width;
+ for(const e of edges){const a=positions[e[0]],b=positions[e[1]];ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1])}
+ ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;
+}
+function draw(){
+ raf=null;if(!conf)return;const rect=cs.getBoundingClientRect(), W=rect.width,H=rect.height;if(!W||!H)return;
+ const dpr=Math.min(2,window.devicePixelRatio||1);
+ cs.width=Math.round(W*dpr);cs.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+ const bg=ctx.createRadialGradient(W*.48,H*.45,0,W*.48,H*.45,Math.hypot(W,H)*.57);bg.addColorStop(0,"#132c40");bg.addColorStop(1,"#081421");ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ function orient(x,y,z){const u=cy*x+sy*y,v=-sy*x+cy*y;return [u,cp*z-sp*v,sp*z+cp*v]}
+ const pxscale=Math.min(W,H)*.73*zoom/conf.extent, pcPerPx=1e7/pxscale;
+ const pos=[];
+ for(const idx of conf.scene){const p=data.points[idx],v=orient(p[1]-conf.centre[0],p[2]-conf.centre[1],p[3]-conf.centre[2]);pos[idx]=[W/2+panX+pxscale*v[0],H/2+panY-pxscale*v[1],v[2]]}
+ if($("#context").checked)lineBatch(conf.edges,pos,COLORS.context,region?.36:.17,region?1.2:.68,false);
+ if(mode!=="after")lineBatch(conf.r,pos,COLORS.old,region?.9:.75,region?2.35:1.12,true);
+ if(mode!=="before")lineBatch(conf.a,pos,COLORS.neo,region?.94:.7,region?1.7:1.06,false);
+ ctx.fillStyle=COLORS.vert;const radius=region?(conf.ids.length>80?1.8:2.8):1.08;
+ ctx.globalAlpha=region?.89:.54;ctx.beginPath();rendered=[];
+ for(const idx of conf.ids){const [x,y]=pos[idx];if(x<-3||x>W+3||y<-3||y>H+3)continue;rendered.push([idx,x,y]);ctx.moveTo(x+radius,y);ctx.arc(x,y,radius,0,Math.PI*2)}
+ ctx.fill();ctx.globalAlpha=1;
+ const span=100*pcPerPx,m=Math.pow(10,Math.floor(Math.log10(span))), tick=(span/m>=5?5:span/m>=2?2:1)*m, x=W-18,y=H-17;
+ ctx.strokeStyle="#c6d8eb";ctx.lineWidth=1.35;ctx.beginPath();ctx.moveTo(x-tick/pcPerPx,y);ctx.lineTo(x,y);ctx.moveTo(x,y-4);ctx.lineTo(x,y+4);ctx.moveTo(x-tick/pcPerPx,y-4);ctx.lineTo(x-tick/pcPerPx,y+4);ctx.stroke();
+ ctx.font="11px system-ui";ctx.fillStyle="#c6d8eb";ctx.textAlign="right";ctx.fillText(tick.toLocaleString("en",{maximumSignificantDigits:3})+" pc",x,y-8);
+ const ax=W-47,ay=46;
+ for(const [i,c,l] of [[0,"#d7a4ff","X"],[1,"#7baeff","Y"],[2,"#d8e4fb","Z"]]){
+   const u=[0,0,0];u[i]=1;const p=orient(...u),ex=ax+22*p[0],ey=ay-22*p[1];
+   ctx.strokeStyle=c;ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(ex,ey);ctx.stroke();ctx.fillStyle=c;ctx.textAlign="center";ctx.fillText(l,ax+29*p[0],ay-29*p[1]+3);
+ }
+ scaleText.textContent=region?"Detail · true spatial coordinates":"Overview · true spatial coordinates";
+}
+function inspect(x,y){
+ let chosen=null,best=145;for(const [i,u,v] of rendered){const q=(x-u)**2+(y-v)**2;if(q<best){best=q;chosen=i}}
+ if(chosen===null){info.textContent=baseInfo;return}
+ const [id,...p]=data.points[chosen]; info.textContent="Vertex "+number(id)+" · "+p.map(v=>(v/1e7).toLocaleString("en",{maximumFractionDigits:7})).join(", ")+" pc";
+}
+cs.addEventListener("pointerdown",e=>{if(e.button!==0)return;cs.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,pan:e.shiftKey,id:e.pointerId}});
+cs.addEventListener("pointermove",e=>{if(drag&&drag.id===e.pointerId){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+ if(drag.pan){panX+=dx;panY+=dy}else{yaw+=dx*.009;pitch=Math.max(-1.55,Math.min(1.55,pitch+dy*.009))}
+ drag.x=e.clientX;drag.y=e.clientY;queue();return}const r=cs.getBoundingClientRect();inspect(e.clientX-r.left,e.clientY-r.top)});
+for(const event of ["pointerup","pointercancel","lostpointercapture"])cs.addEventListener(event,e=>{if(drag&&drag.id===e.pointerId)drag=null});
+cs.addEventListener("pointerleave",()=>{if(!drag)info.textContent=baseInfo});
+cs.addEventListener("wheel",e=>{e.preventDefault();zl(Math.exp(-Math.min(200,Math.max(-200,e.deltaY))*.002))},{passive:false});
+cs.addEventListener("keydown",e=>{switch(e.key){case"ArrowLeft":yaw-=.18;break;case"ArrowRight":yaw+=.18;break;case"ArrowUp":pitch=Math.max(-1.55,pitch-.18);break;case"ArrowDown":pitch=Math.min(1.55,pitch+.18);break;case"+":case"=":zl(1.26);break;case"-":zl(1/1.26);break;case"0":reset();break;default:return}e.preventDefault();queue()});
+document.querySelectorAll("[data-route]").forEach(b=>b.addEventListener("click",()=>{name=b.dataset.route;region=region===1||region===2?region:0;document.querySelectorAll("[data-route]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));updateScope();configure()}));
+document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.mode;document.querySelectorAll("[data-mode]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));queue()}));
+scope.addEventListener("change",()=>{region=Number(scope.value);configure()});$("#context").addEventListener("change",queue);
+$("#reset").addEventListener("click",reset);$("#zoomin").addEventListener("click",()=>zl(1.25));$("#zoomout").addEventListener("click",()=>zl(.8));
+new ResizeObserver(queue).observe(cs);updateScope();configure();
+</script>
+</body></html>
